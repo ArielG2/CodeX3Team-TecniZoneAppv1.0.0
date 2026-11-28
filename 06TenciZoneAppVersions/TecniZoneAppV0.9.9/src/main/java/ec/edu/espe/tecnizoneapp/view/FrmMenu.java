@@ -229,22 +229,10 @@ public class FrmMenu extends JFrame {
                     "ID Orden", "Cliente", "Equipo", "Tecnico", "Estado"
                 }
         ));
-
-        tabbedPane.addTab("Inventario", crearPanelModulo(
-                "GESTION DE REPUESTOS E INVENTARIO",
-                new String[]{
-                    "Codigo Repuesto",
-                    "Nombre / Descripcion",
-                    "Proveedor",
-                    "Stock Actual",
-                    "Stock Minimo",
-                    "Precio Unitario ($)"
-                },
-                "INVENTARIO Y ALERTAS DE STOCK",
-                new String[]{
-                    "Codigo", "Repuesto", "Stock", "Precio", "Alerta"
-                }
-        ));
+        
+        
+tabbedPane.addTab("Inventario", new PanelInventario());
+  
 
         tabbedPane.addTab("Portal cliente", crearPanelModulo(
                 "CONSULTA DE ESTADO Y GARANTIA",

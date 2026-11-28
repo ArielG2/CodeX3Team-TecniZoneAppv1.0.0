@@ -1,5 +1,7 @@
 ec\edu\espe\tecnizoneapp\model\ServiceCatalog.class
+ec\edu\espe\tecnizoneapp\view\PanelInventario.class
 ec\edu\espe\tecnizoneapp\utils\MongoDBConnection.class
+ec\edu\espe\tecnizoneapp\view\PanelInventario$1.class
 ec\edu\espe\tecnizoneapp\controller\TecniZoneController.class
 ec\edu\espe\tecnizoneapp\model\DirectSale.class
 ec\edu\espe\tecnizoneapp\model\StockAlert.class
@@ -12,12 +14,13 @@ ec\edu\espe\tecnizoneapp\model\RepairOrder.class
 ec\edu\espe\tecnizoneapp\utils\JsonSerializable.class
 ec\edu\espe\tecnizoneapp\view\FrmLogin.class
 ec\edu\espe\tecnizoneapp\view\FrmMenu$1.class
-ec\edu\espe\tecnizoneapp\controller\BillingController.class
 ec\edu\espe\tecnizoneapp\model\Technician.class
 ec\edu\espe\tecnizoneapp\controller\MenuHandler.class
 ec\edu\espe\tecnizoneapp\view\FrmMenu.class
+ec\edu\espe\tecnizoneapp\controller\MongoInventoryController.class
 ec\edu\espe\tecnizoneapp\utils\JsonManager.class
 ec\edu\espe\tecnizoneapp\model\StatusLog.class
+ec\edu\espe\tecnizoneapp\view\PanelInventario$2.class
 ec\edu\espe\tecnizoneapp\controller\InventoryController.class
 ec\edu\espe\tecnizoneapp\utils\CsvManager.class
 ec\edu\espe\tecnizoneapp\model\Invoice.class
