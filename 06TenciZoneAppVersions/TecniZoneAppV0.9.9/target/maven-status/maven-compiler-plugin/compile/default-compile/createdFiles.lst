@@ -11,6 +11,7 @@ ec\edu\espe\tecnizoneapp\model\Equipment.class
 ec\edu\espe\tecnizoneapp\model\RepairOrder.class
 ec\edu\espe\tecnizoneapp\utils\JsonSerializable.class
 ec\edu\espe\tecnizoneapp\view\FrmLogin.class
+ec\edu\espe\tecnizoneapp\view\FrmMenu$1.class
 ec\edu\espe\tecnizoneapp\controller\BillingController.class
 ec\edu\espe\tecnizoneapp\model\Technician.class
 ec\edu\espe\tecnizoneapp\controller\MenuHandler.class
