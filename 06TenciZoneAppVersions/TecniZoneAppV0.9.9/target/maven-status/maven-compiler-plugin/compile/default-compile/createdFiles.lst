@@ -1,4 +1,5 @@
 ec\edu\espe\tecnizoneapp\model\ServiceCatalog.class
+ec\edu\espe\tecnizoneapp\utils\MongoDBConnection.class
 ec\edu\espe\tecnizoneapp\controller\TecniZoneController.class
 ec\edu\espe\tecnizoneapp\model\DirectSale.class
 ec\edu\espe\tecnizoneapp\model\StockAlert.class
@@ -23,6 +24,7 @@ ec\edu\espe\tecnizoneapp\model\WarrantyChecklist.class
 ec\edu\espe\tecnizoneapp\controller\ServiceOrderController.class
 ec\edu\espe\tecnizoneapp\model\Client.class
 ec\edu\espe\tecnizoneapp\model\OrderPartDetail.class
+ec\edu\espe\tecnizoneapp\view\MongoDBTest.class
 ec\edu\espe\tecnizoneapp\model\SystemUser.class
 ec\edu\espe\tecnizoneapp\controller\DataPersistController.class
 ec\edu\espe\tecnizoneapp\model\Part.class
