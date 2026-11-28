@@ -222,20 +222,8 @@ tabbedPane.addTab("Ordenes", new PanelOrdenes());
 tabbedPane.addTab("Inventario", new PanelInventario());
   
 
-        tabbedPane.addTab("Portal cliente", crearPanelModulo(
-                "CONSULTA DE ESTADO Y GARANTIA",
-                new String[]{
-                    "ID Orden / Cedula",
-                    "No. de Serie",
-                    "Checklist Garantia",
-                    "Observaciones"
-                },
-                "SEGUIMIENTO EN TIEMPO REAL",
-                new String[]{
-                    "Orden", "Equipo", "Fecha Ingreso",
-                    "Estado Actual", "Garantia"
-                }
-        ));
+tabbedPane.addTab("Portal cliente", new PanelPortalCliente());
+
 
         tabbedPane.addTab("Facturas", crearPanelModulo(
                 "EMISION DE FACTURAS Y VENTA DIRECTA",
