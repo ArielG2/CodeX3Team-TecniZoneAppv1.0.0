@@ -214,21 +214,9 @@ public class FrmMenu extends JFrame {
                 crearPanelClientesYEquipos()
         );
 
-        tabbedPane.addTab("Ordenes", crearPanelModulo(
-                "DATOS DE LA ORDEN DE REPARACION",
-                new String[]{
-                    "ID Orden",
-                    "ID Cliente",
-                    "No. Serie Equipo",
-                    "Tecnico Asignado",
-                    "Diagnostico",
-                    "Estado"
-                },
-                "ORDENES DE REPARACION REGISTRADAS",
-                new String[]{
-                    "ID Orden", "Cliente", "Equipo", "Tecnico", "Estado"
-                }
-        ));
+
+tabbedPane.addTab("Ordenes", new PanelOrdenes());
+
         
         
 tabbedPane.addTab("Inventario", new PanelInventario());
