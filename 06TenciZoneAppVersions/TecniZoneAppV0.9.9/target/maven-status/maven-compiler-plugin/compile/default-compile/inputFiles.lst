@@ -5,6 +5,7 @@ C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\Tecni
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\controller\MongoInventoryController.java
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\controller\MongoInvoiceController.java
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\controller\MongoRepairOrderController.java
+C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\controller\MongoReportController.java
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\controller\ServiceOrderController.java
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\controller\TecniZoneController.java
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\model\Client.java
@@ -35,4 +36,5 @@ C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\Tecni
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\view\PanelInventario.java
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\view\PanelOrdenes.java
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\view\PanelPortalCliente.java
+C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\view\PanelReportes.java
 C:\Users\USER\Desktop\CodeX3Team-TecniZoneAppv1.0.0\06TenciZoneAppVersions\TecniZoneAppV0.9.9\src\main\java\ec\edu\espe\tecnizoneapp\view\TecniZoneApp.java

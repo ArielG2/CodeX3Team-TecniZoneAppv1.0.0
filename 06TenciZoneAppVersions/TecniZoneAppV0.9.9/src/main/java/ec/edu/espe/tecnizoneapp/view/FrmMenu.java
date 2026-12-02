@@ -229,20 +229,9 @@ tabbedPane.addTab("Portal cliente", new PanelPortalCliente());
 tabbedPane.addTab("Facturas", new PanelFacturas());
 
 
-        tabbedPane.addTab("Reportes", crearPanelModulo(
-                "GENERACION DE REPORTE MENSUAL",
-                new String[]{
-                    "Mes / Ano",
-                    "Tipo de Reporte",
-                    "Filtro Tecnico",
-                    "Formato Exportacion"
-                },
-                "RESUMEN DE INGRESOS Y REPARACIONES",
-                new String[]{
-                    "Periodo", "Ordenes Cerradas",
-                    "Ventas Repuestos", "Total Ingresos"
-                }
-        ));
+
+tabbedPane.addTab("Reportes", new PanelReportes());
+
 
         JPanel centerContainer = new JPanel(new BorderLayout());
 
@@ -256,7 +245,7 @@ tabbedPane.addTab("Facturas", new PanelFacturas());
         add(centerContainer, BorderLayout.CENTER);
     }
 
-    // ==================== INICIO ====================
+
 
     private JPanel crearPanelInicio() {
 
