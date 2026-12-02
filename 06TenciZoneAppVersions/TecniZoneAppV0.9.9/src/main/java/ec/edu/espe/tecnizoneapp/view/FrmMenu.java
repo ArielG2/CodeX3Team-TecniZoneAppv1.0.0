@@ -216,7 +216,7 @@ public class FrmMenu extends JFrame {
 
 
 tabbedPane.addTab("Ordenes", new PanelOrdenes());
-
+tabbedPane.addTab("Costos", new PanelCostosReparacion());
         
         
 tabbedPane.addTab("Inventario", new PanelInventario());
