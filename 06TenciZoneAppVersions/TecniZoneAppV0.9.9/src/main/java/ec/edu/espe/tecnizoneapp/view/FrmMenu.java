@@ -225,21 +225,9 @@ tabbedPane.addTab("Inventario", new PanelInventario());
 tabbedPane.addTab("Portal cliente", new PanelPortalCliente());
 
 
-        tabbedPane.addTab("Facturas", crearPanelModulo(
-                "EMISION DE FACTURAS Y VENTA DIRECTA",
-                new String[]{
-                    "No. Factura",
-                    "ID Cliente / Cedula",
-                    "ID Orden (opcional)",
-                    "Subtotal ($)",
-                    "IVA (%)",
-                    "Total ($)"
-                },
-                "HISTORIAL DE FACTURACION",
-                new String[]{
-                    "No. Factura", "Cliente", "Concepto", "Total", "Estado"
-                }
-        ));
+
+tabbedPane.addTab("Facturas", new PanelFacturas());
+
 
         tabbedPane.addTab("Reportes", crearPanelModulo(
                 "GENERACION DE REPORTE MENSUAL",
