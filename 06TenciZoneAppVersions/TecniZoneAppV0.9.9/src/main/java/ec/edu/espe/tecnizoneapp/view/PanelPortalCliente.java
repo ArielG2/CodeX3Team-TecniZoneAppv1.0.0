@@ -490,22 +490,16 @@ public class PanelPortalCliente extends JPanel {
         txtHistorial.setCaretPosition(0);
     }
 
-    // ==================== GARANTIA ====================
 
-    private String obtenerGarantia(Document order) {
+private String obtenerGarantia(Document order) {
 
-        String garantia = order.getString("warrantyStatus");
+    return ec.edu.espe.tecnizoneapp.controller
+            .MongoWarrantyController
+            .getWarrantyStatus(order);
+}
 
-        if (garantia == null || garantia.isBlank()) {
 
-            return "No registrada";
-        }
-
-        return garantia;
-    }
-
-    // ==================== COLORES DE ESTADO ====================
-
+   
     private void actualizarColorEstado(String estado) {
 
         if (estado == null) {

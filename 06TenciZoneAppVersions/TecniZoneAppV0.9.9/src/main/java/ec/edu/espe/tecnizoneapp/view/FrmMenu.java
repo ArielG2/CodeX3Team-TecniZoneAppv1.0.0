@@ -231,7 +231,7 @@ tabbedPane.addTab("Facturas", new PanelFacturas());
 
 
 tabbedPane.addTab("Reportes", new PanelReportes());
-
+tabbedPane.addTab("Garantias", new PanelGarantias());
 
         JPanel centerContainer = new JPanel(new BorderLayout());
 
