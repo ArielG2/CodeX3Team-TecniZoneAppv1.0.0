@@ -11,7 +11,7 @@ import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.table.DefaultTableModel;
 
-public class PanelGarantias extends JPanel {
+public class WarrantyPanel extends JPanel {
 
     private final Color COLOR_PRIMARIO =
             new Color(27, 54, 93);
@@ -57,7 +57,7 @@ public class PanelGarantias extends JPanel {
 
     private final JTable tabla = new JTable(model);
 
-    public PanelGarantias() {
+    public WarrantyPanel() {
 
         initComponents();
 

@@ -22,10 +22,10 @@ import javax.swing.table.DefaultTableModel;
  */
 public class FrmMenu extends JFrame {
 
-    private final Color COLOR_PRIMARIO = new Color(27, 54, 93);
-    private final Color COLOR_SECUNDARIO = new Color(74, 141, 183);
-    private final Color COLOR_ROJO = new Color(200, 55, 45);
-    private final Color COLOR_FONDO = new Color(244, 246, 249);
+    private final Color PRIMARY_COLOR = new Color(27, 54, 93);
+    private final Color SECONDARY_COLOR = new Color(74, 141, 183);
+    private final Color RED_COLOR = new Color(200, 55, 45);
+    private final Color BACKGROUND_COLOR = new Color(244, 246, 249);
 
     private final DataPersistController persistController =
             new DataPersistController();
@@ -34,8 +34,8 @@ public class FrmMenu extends JFrame {
     private final ArrayList<Equipment> equipments = new ArrayList<>();
 
     // Cliente / equipo de cada fila de la tabla (mismo orden que las filas)
-    private final ArrayList<Client> filaCliente = new ArrayList<>();
-    private final ArrayList<Equipment> filaEquipo = new ArrayList<>();
+    private final ArrayList<Client> clientRow = new ArrayList<>();
+    private final ArrayList<Equipment> equipmentRow = new ArrayList<>();
 
     // Indices de las pestanas (deben coincidir con el orden de addTab)
     private static final int TAB_INICIO = 0;
@@ -68,18 +68,18 @@ public class FrmMenu extends JFrame {
 
 
         JPanel headerPanel = new JPanel(new BorderLayout());
-        headerPanel.setBackground(COLOR_FONDO);
+        headerPanel.setBackground(BACKGROUND_COLOR);
         headerPanel.setBorder(new EmptyBorder(12, 18, 8, 18));
 
         JPanel titleBox = new JPanel();
         titleBox.setLayout(new BoxLayout(titleBox, BoxLayout.Y_AXIS));
-        titleBox.setBackground(COLOR_FONDO);
+        titleBox.setBackground(BACKGROUND_COLOR);
 
         JLabel lblMainTitle =
                 new JLabel("TECNIZONE APP  |  SISTEMA DE GESTION");
 
         lblMainTitle.setFont(new Font("Segoe UI", Font.BOLD, 19));
-        lblMainTitle.setForeground(COLOR_PRIMARIO);
+        lblMainTitle.setForeground(PRIMARY_COLOR);
 
         JLabel lblSubTitle = new JLabel(
                 "Registro de clientes, equipos, ordenes de reparacion, "
@@ -112,7 +112,7 @@ public class FrmMenu extends JFrame {
             lblHeaderLogo.setFont(
                     new Font("Segoe UI", Font.BOLD, 16));
 
-            lblHeaderLogo.setForeground(COLOR_PRIMARIO);
+            lblHeaderLogo.setForeground(PRIMARY_COLOR);
         }
 
         headerPanel.add(titleBox, BorderLayout.WEST);
@@ -121,25 +121,25 @@ public class FrmMenu extends JFrame {
         pages = new PageSwitcher();
 
         // El orden debe coincidir con las constantes TAB_*
-        pages.addPage(crearPanelInicio());
-        pages.addPage(crearPanelClientesYEquipos());
-        pages.addPage(new PanelOrdenes());
-        pages.addPage(new PanelCostosReparacion());
-        pages.addPage(new PanelInventario());
-        pages.addPage(new PanelPortalCliente());
-        pages.addPage(new PanelFacturas());
-        pages.addPage(new PanelReportes());
-        pages.addPage(new PanelGarantias());
+        pages.addPage(createHomePanel());
+        pages.addPage(createClientsAndEquipmentPanel());
+        pages.addPage(new RepairOrdersPanel());
+        pages.addPage(new RepairCostsPanel());
+        pages.addPage(new InventoryPanel());
+        pages.addPage(new CustomerPortalPanel());
+        pages.addPage(new InvoicesPanel());
+        pages.addPage(new ReportsPanel());
+        pages.addPage(new WarrantyPanel());
         pages.addPage(new AnalyticsCenterPanel(usuarioActivo));
 
-        sidebar = crearMenuLateral();
+        sidebar = createSidebarMenu();
 
         JPanel centerContainer = new JPanel(new BorderLayout());
 
         centerContainer.setBorder(
                 new EmptyBorder(0, 14, 14, 14));
 
-        centerContainer.setBackground(COLOR_FONDO);
+        centerContainer.setBackground(BACKGROUND_COLOR);
         centerContainer.add(pages, BorderLayout.CENTER);
 
         add(sidebar, BorderLayout.WEST);
@@ -149,7 +149,7 @@ public class FrmMenu extends JFrame {
 
 
 
-    private SidebarMenu crearMenuLateral() {
+    private SidebarMenu createSidebarMenu() {
 
         SidebarMenu menu = new SidebarMenu("Menú", this::navigateTo);
 
@@ -195,7 +195,7 @@ public class FrmMenu extends JFrame {
         sidebar.select(pageIndex);
     }
 
-    private JPanel crearPanelInicio() {
+    private JPanel createHomePanel() {
 
         JPanel panel = new JPanel(new BorderLayout(15, 15));
 
@@ -206,40 +206,40 @@ public class FrmMenu extends JFrame {
                 "Bienvenido a TecniZoneApp - Centro de Servicio Tecnico");
 
         lblBienvenida.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        lblBienvenida.setForeground(COLOR_PRIMARIO);
+        lblBienvenida.setForeground(PRIMARY_COLOR);
 
         JPanel cardsGrid = new JPanel(new GridLayout(2, 4, 15, 15));
         cardsGrid.setBackground(Color.WHITE);
 
-        cardsGrid.add(crearTarjetaAcceso(
+        cardsGrid.add(createAccessCard(
                 "Clientes y Equipos",
                 "Registrar clientes y equipos ingresados", TAB_CLIENTES));
 
-        cardsGrid.add(crearTarjetaAcceso(
+        cardsGrid.add(createAccessCard(
                 "Ordenes de Reparacion",
                 "Asignar tecnicos y actualizar diagnosticos", TAB_ORDENES));
 
-        cardsGrid.add(crearTarjetaAcceso(
+        cardsGrid.add(createAccessCard(
                 "Costos de Reparacion",
                 "Agregar repuestos y mano de obra a una orden", TAB_COSTOS));
 
-        cardsGrid.add(crearTarjetaAcceso(
+        cardsGrid.add(createAccessCard(
                 "Inventario de Repuestos",
                 "Controlar stock y alertas de minimos", TAB_INVENTARIO));
 
-        cardsGrid.add(crearTarjetaAcceso(
+        cardsGrid.add(createAccessCard(
                 "Portal del Cliente",
                 "Consultar estado y checklist de garantia", TAB_PORTAL));
 
-        cardsGrid.add(crearTarjetaAcceso(
+        cardsGrid.add(createAccessCard(
                 "Facturacion",
                 "Generar facturas y ventas directas", TAB_FACTURAS));
 
-        cardsGrid.add(crearTarjetaAcceso(
+        cardsGrid.add(createAccessCard(
                 "Reportes Mensuales",
                 "Visualizar metricas e historial", TAB_REPORTES));
 
-        cardsGrid.add(crearTarjetaAcceso(
+        cardsGrid.add(createAccessCard(
                 "Garantias",
                 "Revisar garantias registradas", TAB_GARANTIAS));
 
@@ -249,22 +249,22 @@ public class FrmMenu extends JFrame {
         return panel;
     }
 
-    private JPanel crearTarjetaAcceso(
+    private JPanel createAccessCard(
             String titulo, String desc, int tabIndex) {
 
         JPanel card = new JPanel(new BorderLayout(8, 8));
 
-        card.setBackground(COLOR_FONDO);
+        card.setBackground(BACKGROUND_COLOR);
 
         card.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(COLOR_SECUNDARIO, 1, true),
+                new LineBorder(SECONDARY_COLOR, 1, true),
                 new EmptyBorder(15, 15, 15, 15)
         ));
 
         JLabel lblT = new JLabel(titulo);
 
         lblT.setFont(new Font("Segoe UI", Font.BOLD, 15));
-        lblT.setForeground(COLOR_PRIMARIO);
+        lblT.setForeground(PRIMARY_COLOR);
 
         JLabel lblD = new JLabel("<html>" + desc + "</html>");
 
@@ -273,7 +273,7 @@ public class FrmMenu extends JFrame {
 
         JButton btnAbrir = new JButton("Abrir modulo >>");
 
-        btnAbrir.setBackground(COLOR_PRIMARIO);
+        btnAbrir.setBackground(PRIMARY_COLOR);
         btnAbrir.setForeground(Color.WHITE);
         btnAbrir.setFocusPainted(false);
 
@@ -292,7 +292,7 @@ public class FrmMenu extends JFrame {
 
     // ==================== MONGODB ====================
 
-    private void cargarClientesYEquipos(DefaultTableModel tableModel) {
+    private void loadClientsAndEquipment(DefaultTableModel tableModel) {
 
         persistController.loadClients(clients);
 
@@ -301,8 +301,8 @@ public class FrmMenu extends JFrame {
         tableModel.setRowCount(0);
 
         // Estas listas van en el mismo orden que las filas de la tabla
-        filaCliente.clear();
-        filaEquipo.clear();
+        clientRow.clear();
+        equipmentRow.clear();
 
         Set<String> clientesConEquipo = new HashSet<>();
 
@@ -337,8 +337,8 @@ public class FrmMenu extends JFrame {
                 "Registrado"
             });
 
-            filaCliente.add(owner);
-            filaEquipo.add(equipment);
+            clientRow.add(owner);
+            equipmentRow.add(equipment);
         }
 
         for (Client client : clients) {
@@ -353,8 +353,8 @@ public class FrmMenu extends JFrame {
                     "Registrado"
                 });
 
-                filaCliente.add(client);
-                filaEquipo.add(null);
+                clientRow.add(client);
+                equipmentRow.add(null);
             }
         }
 
@@ -365,7 +365,7 @@ public class FrmMenu extends JFrame {
 
     // ==================== CLIENTES Y EQUIPOS ====================
 
-    private JPanel crearPanelClientesYEquipos() {
+    private JPanel createClientsAndEquipmentPanel() {
 
         JPanel splitContainer =
                 new JPanel(new GridLayout(1, 2, 16, 0));
@@ -405,33 +405,33 @@ public class FrmMenu extends JFrame {
 
         int row = 0;
 
-        agregarSubtitulo(
+        addSubtitle(
                 fieldsPanel, gbc, "DATOS DEL CLIENTE", row++);
 
-        agregarCampo(
+        addField(
                 fieldsPanel, gbc, "ID de cliente", txtIdCliente, row++);
 
-        agregarCampo(
+        addField(
                 fieldsPanel, gbc, "Nombre completo", txtNombre, row++);
 
-        agregarCampo(
+        addField(
                 fieldsPanel, gbc, "Telefono", txtTelefono, row++);
 
-        agregarSubtitulo(
+        addSubtitle(
                 fieldsPanel, gbc, "DATOS DEL EQUIPO", row++);
 
-        agregarCampo(
+        addField(
                 fieldsPanel, gbc, "No. de serie", txtSerie, row++);
 
-        agregarCampo(
+        addField(
                 fieldsPanel, gbc, "Tipo", txtTipo, row++);
 
-        agregarCampo(
+        addField(
                 fieldsPanel, gbc, "Marca", txtMarca, row++);
 
-        agregarCampo(fieldsPanel, gbc, "Modelo", txtModel, row++);
+        addField(fieldsPanel, gbc, "Modelo", txtModel, row++);
 
-        agregarCampo(
+        addField(
                 fieldsPanel, gbc, "Falla reportada", txtFalla, row++);
 
         JPanel rightPanel = new JPanel(new BorderLayout(8, 8));
@@ -456,7 +456,7 @@ public class FrmMenu extends JFrame {
         lblTablaTitle.setFont(
                 new Font("Segoe UI", Font.BOLD, 13));
 
-        lblTablaTitle.setForeground(COLOR_PRIMARIO);
+        lblTablaTitle.setForeground(PRIMARY_COLOR);
 
         JLabel lblTablaSub = new JLabel(
                 "Seleccione una fila para actualizarla o eliminarla");
@@ -488,7 +488,7 @@ public class FrmMenu extends JFrame {
 
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        tabla.getTableHeader().setBackground(COLOR_PRIMARIO);
+        tabla.getTableHeader().setBackground(PRIMARY_COLOR);
         tabla.getTableHeader().setForeground(Color.WHITE);
 
         tabla.getTableHeader().setFont(
@@ -503,7 +503,7 @@ public class FrmMenu extends JFrame {
         lblFooterInfo.setFont(
                 new Font("Segoe UI", Font.PLAIN, 11));
 
-        lblFooterInfo.setForeground(COLOR_PRIMARIO);
+        lblFooterInfo.setForeground(PRIMARY_COLOR);
 
         rightPanel.add(rightHeader, BorderLayout.NORTH);
 
@@ -522,12 +522,12 @@ public class FrmMenu extends JFrame {
 
             int fila = tabla.getSelectedRow();
 
-            if (fila < 0 || fila >= filaCliente.size()) {
+            if (fila < 0 || fila >= clientRow.size()) {
                 return;
             }
 
-            Client cliente = filaCliente.get(fila);
-            Equipment equipo = filaEquipo.get(fila);
+            Client cliente = clientRow.get(fila);
+            Equipment equipo = equipmentRow.get(fila);
 
             txtIdCliente.setText(
                     cliente != null ? cliente.getClientId() : "");
@@ -579,11 +579,11 @@ public class FrmMenu extends JFrame {
 
         btnBar.setBackground(Color.WHITE);
 
-        JButton btnRegistrar = crearBoton("Registrar", COLOR_PRIMARIO);
-        JButton btnConsultar = crearBoton("Consultar", COLOR_SECUNDARIO);
-        JButton btnActualizar = crearBoton("Actualizar", COLOR_PRIMARIO);
-        JButton btnEliminar = crearBoton("Eliminar", COLOR_ROJO);
-        JButton btnLimpiar = crearBoton("Limpiar", COLOR_ROJO);
+        JButton btnRegistrar = createButton("Registrar", PRIMARY_COLOR);
+        JButton btnConsultar = createButton("Consultar", SECONDARY_COLOR);
+        JButton btnActualizar = createButton("Actualizar", PRIMARY_COLOR);
+        JButton btnEliminar = createButton("Eliminar", RED_COLOR);
+        JButton btnLimpiar = createButton("Limpiar", RED_COLOR);
 
         // ---------- CREAR ----------
 
@@ -612,7 +612,7 @@ public class FrmMenu extends JFrame {
                 return;
             }
 
-            if (!validarCliente(nombre, telefono,
+            if (!validateClient(nombre, telefono,
                     txtNombre, txtTelefono)) {
 
                 return;
@@ -671,7 +671,7 @@ public class FrmMenu extends JFrame {
 
             try {
 
-                cargarClientesYEquipos(tableModel);
+                loadClientsAndEquipment(tableModel);
 
                 JOptionPane.showMessageDialog(this,
                         clienteExistente
@@ -699,7 +699,7 @@ public class FrmMenu extends JFrame {
 
             try {
 
-                cargarClientesYEquipos(tableModel);
+                loadClientsAndEquipment(tableModel);
 
                 JOptionPane.showMessageDialog(this,
                         "Datos actualizados desde MongoDB Atlas.\n"
@@ -759,7 +759,7 @@ public class FrmMenu extends JFrame {
                 return;
             }
 
-            if (!validarCliente(nombre, telefono,
+            if (!validateClient(nombre, telefono,
                     txtNombre, txtTelefono)) {
 
                 return;
@@ -818,7 +818,7 @@ public class FrmMenu extends JFrame {
                             serie, tipo, marca, model, falla);
                 }
 
-                cargarClientesYEquipos(tableModel);
+                loadClientsAndEquipment(tableModel);
 
                 JOptionPane.showMessageDialog(this,
                         "Datos actualizados correctamente en MongoDB.",
@@ -844,7 +844,7 @@ public class FrmMenu extends JFrame {
 
             int fila = tabla.getSelectedRow();
 
-            if (fila < 0 || fila >= filaCliente.size()) {
+            if (fila < 0 || fila >= clientRow.size()) {
 
                 JOptionPane.showMessageDialog(this,
                         "Seleccione en la tabla el registro que desea eliminar.",
@@ -854,8 +854,8 @@ public class FrmMenu extends JFrame {
                 return;
             }
 
-            Client cliente = filaCliente.get(fila);
-            Equipment equipo = filaEquipo.get(fila);
+            Client cliente = clientRow.get(fila);
+            Equipment equipo = equipmentRow.get(fila);
 
             try {
 
@@ -882,11 +882,11 @@ public class FrmMenu extends JFrame {
 
                     if (opcion == 0) {
 
-                        eliminado = eliminarEquipoRegistrado(equipo);
+                        eliminado = deleteRegisteredEquipment(equipo);
 
                     } else if (opcion == 1) {
 
-                        eliminado = eliminarClienteRegistrado(cliente);
+                        eliminado = deleteRegisteredClient(cliente);
 
                     } else {
 
@@ -906,7 +906,7 @@ public class FrmMenu extends JFrame {
                         return;
                     }
 
-                    eliminado = eliminarEquipoRegistrado(equipo);
+                    eliminado = deleteRegisteredEquipment(equipo);
 
                 } else if (cliente != null) {
 
@@ -921,12 +921,12 @@ public class FrmMenu extends JFrame {
                         return;
                     }
 
-                    eliminado = eliminarClienteRegistrado(cliente);
+                    eliminado = deleteRegisteredClient(cliente);
                 }
 
                 if (eliminado) {
 
-                    cargarClientesYEquipos(tableModel);
+                    loadClientsAndEquipment(tableModel);
 
                     JOptionPane.showMessageDialog(this,
                             "Registro eliminado correctamente de MongoDB.",
@@ -967,7 +967,7 @@ public class FrmMenu extends JFrame {
 
             try {
 
-                cargarClientesYEquipos(tableModel);
+                loadClientsAndEquipment(tableModel);
 
             } catch (Exception ex) {
 
@@ -985,7 +985,7 @@ public class FrmMenu extends JFrame {
 
     // ==================== VALIDACION Y BORRADO ====================
 
-    private boolean validarCliente(
+    private boolean validateClient(
             String nombre,
             String telefono,
             JTextField txtNombre,
@@ -1017,7 +1017,7 @@ public class FrmMenu extends JFrame {
     }
 
     /** Elimina un equipo si no tiene ordenes de reparacion. */
-    private boolean eliminarEquipoRegistrado(Equipment equipo) {
+    private boolean deleteRegisteredEquipment(Equipment equipo) {
 
         long ordenes = persistController
                 .countOrdersBySerial(equipo.getSerialNumber());
@@ -1042,7 +1042,7 @@ public class FrmMenu extends JFrame {
      * Elimina un cliente y sus equipos si no tiene ordenes
      * de reparacion ni facturas.
      */
-    private boolean eliminarClienteRegistrado(Client cliente) {
+    private boolean deleteRegisteredClient(Client cliente) {
 
         String id = cliente.getClientId();
 
@@ -1067,7 +1067,7 @@ public class FrmMenu extends JFrame {
         return persistController.deleteClient(id);
     }
 
-    private JButton crearBoton(String texto, Color color) {
+    private JButton createButton(String texto, Color color) {
 
         JButton boton = new JButton(texto);
 
@@ -1082,7 +1082,7 @@ public class FrmMenu extends JFrame {
 
     // ==================== OTROS MODULOS ====================
 
-    private JPanel crearPanelModulo(
+    private JPanel createModulePanel(
             String tituloForm,
             String[] campos,
             String tituloTabla,
@@ -1114,7 +1114,7 @@ public class FrmMenu extends JFrame {
         gbc.insets = new Insets(6, 4, 6, 4);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        agregarSubtitulo(fieldsPanel, gbc, tituloForm, 0);
+        addSubtitle(fieldsPanel, gbc, tituloForm, 0);
 
         JTextField[] inputs = new JTextField[campos.length];
 
@@ -1122,7 +1122,7 @@ public class FrmMenu extends JFrame {
 
             inputs[i] = new JTextField();
 
-            agregarCampo(
+            addField(
                     fieldsPanel, gbc, campos[i], inputs[i], i + 1);
         }
 
@@ -1133,7 +1133,7 @@ public class FrmMenu extends JFrame {
 
         table.setRowHeight(24);
 
-        table.getTableHeader().setBackground(COLOR_PRIMARIO);
+        table.getTableHeader().setBackground(PRIMARY_COLOR);
         table.getTableHeader().setForeground(Color.WHITE);
 
         table.getTableHeader().setFont(
@@ -1146,7 +1146,7 @@ public class FrmMenu extends JFrame {
 
         JButton btnGuardar = new JButton("Registrar");
 
-        btnGuardar.setBackground(COLOR_PRIMARIO);
+        btnGuardar.setBackground(PRIMARY_COLOR);
         btnGuardar.setForeground(Color.WHITE);
         btnGuardar.setFocusPainted(false);
 
@@ -1237,7 +1237,7 @@ public class FrmMenu extends JFrame {
 
         JButton btnLimpiar = new JButton("Limpiar");
 
-        btnLimpiar.setBackground(COLOR_ROJO);
+        btnLimpiar.setBackground(RED_COLOR);
         btnLimpiar.setForeground(Color.WHITE);
         btnLimpiar.setFocusPainted(false);
 
@@ -1266,7 +1266,7 @@ public class FrmMenu extends JFrame {
         JLabel lblT = new JLabel(tituloTabla);
 
         lblT.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        lblT.setForeground(COLOR_PRIMARIO);
+        lblT.setForeground(PRIMARY_COLOR);
 
         rightPanel.add(lblT, BorderLayout.NORTH);
 
@@ -1281,7 +1281,7 @@ public class FrmMenu extends JFrame {
 
     // ==================== COMPONENTES ====================
 
-    private void agregarSubtitulo(
+    private void addSubtitle(
             JPanel panel,
             GridBagConstraints gbc,
             String texto,
@@ -1295,7 +1295,7 @@ public class FrmMenu extends JFrame {
         JLabel lbl = new JLabel(texto);
 
         lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
-        lbl.setForeground(COLOR_PRIMARIO);
+        lbl.setForeground(PRIMARY_COLOR);
 
         lbl.setBorder(
                 new EmptyBorder(row == 0 ? 0 : 10, 0, 4, 0));
@@ -1305,7 +1305,7 @@ public class FrmMenu extends JFrame {
         gbc.gridwidth = 1;
     }
 
-    private void agregarCampo(
+    private void addField(
             JPanel panel,
             GridBagConstraints gbc,
             String etiqueta,

@@ -15,7 +15,7 @@ import javax.swing.border.EmptyBorder;
  *
  * @author CodeX3Team, @ESPE
  */
-public class FrmRecuperarCuenta extends JFrame {
+public class AccountRecoveryFrame extends JFrame {
 
     private final MongoUserController userController = new MongoUserController();
 
@@ -27,7 +27,7 @@ public class FrmRecuperarCuenta extends JFrame {
     private JButton btnActualizar;
     private JButton btnVolver;
 
-    public FrmRecuperarCuenta() {
+    public AccountRecoveryFrame() {
         initComponents();
     }
 

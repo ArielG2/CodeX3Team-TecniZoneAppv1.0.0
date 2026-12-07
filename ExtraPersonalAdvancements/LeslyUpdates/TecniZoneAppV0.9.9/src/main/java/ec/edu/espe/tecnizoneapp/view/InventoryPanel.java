@@ -15,7 +15,7 @@ import javax.swing.table.DefaultTableCellRenderer;
  *
  * @author Lesly Muzo, CodeX3Team, @ESPE
  */
-public class PanelInventario extends JPanel {
+public class InventoryPanel extends JPanel {
 
     private final Color COLOR_PRIMARIO = new Color(27, 54, 93);
     private final Color COLOR_SECUNDARIO = new Color(74, 141, 183);
@@ -49,7 +49,7 @@ public class PanelInventario extends JPanel {
 
     private final JTable tabla = new JTable(model);
 
-    public PanelInventario() {
+    public InventoryPanel() {
 
         initComponents();
 

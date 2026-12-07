@@ -16,7 +16,7 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author CodeX3Team, @ESPE
  */
-public class PanelReportes extends JPanel {
+public class ReportsPanel extends JPanel {
 
     private static final String[] REPORT_LABELS = {
         "Resumen Mensual General",
@@ -45,10 +45,10 @@ public class PanelReportes extends JPanel {
     private final MongoReportController controller = new MongoReportController();
 
     private final JComboBox<String> cmbReportType = new JComboBox<>(REPORT_LABELS);
-    private final JComboBox<String> cmbMes = new JComboBox<>(new String[]{
+    private final JComboBox<String> monthComboBox = new JComboBox<>(new String[]{
         "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"
     });
-    private final JTextField txtAnio = new JTextField(String.valueOf(YearMonth.now().getYear()), 4);
+    private final JTextField yearTextField = new JTextField(String.valueOf(YearMonth.now().getYear()), 4);
 
     private final DefaultTableModel model = new DefaultTableModel() {
         @Override
@@ -56,13 +56,13 @@ public class PanelReportes extends JPanel {
             return false;
         }
     };
-    private final JTable tabla = new JTable(model);
+    private final JTable reportTable = new JTable(model);
     private final JLabel lblStatus = new JLabel("Seleccione un reporte y haga clic en Generar.");
 
     private MongoReportController.ReportTable currentReport;
 
-    public PanelReportes() {
-        cmbMes.setSelectedIndex(YearMonth.now().getMonthValue() - 1);
+    public ReportsPanel() {
+        monthComboBox.setSelectedIndex(YearMonth.now().getMonthValue() - 1);
         initComponents();
     }
 
@@ -88,21 +88,21 @@ public class PanelReportes extends JPanel {
         controls.add(cmbReportType);
 
         controls.add(new JLabel("Mes:"));
-        cmbMes.setPreferredSize(new Dimension(52, 26));
-        controls.add(cmbMes);
+        monthComboBox.setPreferredSize(new Dimension(52, 26));
+        controls.add(monthComboBox);
 
         controls.add(new JLabel("Anio:"));
-        txtAnio.setPreferredSize(new Dimension(56, 26));
-        controls.add(txtAnio);
+        yearTextField.setPreferredSize(new Dimension(56, 26));
+        controls.add(yearTextField);
 
         JButton btnGenerar = createButton("Generar", AppConstants.COLOR_PRIMARY);
-        btnGenerar.addActionListener(e -> generarReporte());
+        btnGenerar.addActionListener(e -> generateReport());
 
         JButton btnCsv = createButton("Exportar CSV", AppConstants.COLOR_SUCCESS);
-        btnCsv.addActionListener(e -> exportar(true));
+        btnCsv.addActionListener(e -> exportReport(true));
 
         JButton btnPdf = createButton("Exportar PDF", AppConstants.COLOR_ACCENT_RED);
-        btnPdf.addActionListener(e -> exportar(false));
+        btnPdf.addActionListener(e -> exportReport(false));
 
         controls.add(btnGenerar);
         controls.add(btnCsv);
@@ -110,15 +110,15 @@ public class PanelReportes extends JPanel {
 
         top.add(controls, BorderLayout.CENTER);
 
-        tabla.setRowHeight(24);
-        tabla.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        tabla.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
+        reportTable.setRowHeight(24);
+        reportTable.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        reportTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
 
         lblStatus.setFont(new Font("Segoe UI", Font.ITALIC, 12));
         lblStatus.setForeground(Color.DARK_GRAY);
 
         add(top, BorderLayout.NORTH);
-        add(new JScrollPane(tabla), BorderLayout.CENTER);
+        add(new JScrollPane(reportTable), BorderLayout.CENTER);
         add(lblStatus, BorderLayout.SOUTH);
     }
 
@@ -134,12 +134,12 @@ public class PanelReportes extends JPanel {
     }
 
     private YearMonth selectedPeriod() {
-        int year = Integer.parseInt(txtAnio.getText().trim());
-        int month = cmbMes.getSelectedIndex() + 1;
+        int year = Integer.parseInt(yearTextField.getText().trim());
+        int month = monthComboBox.getSelectedIndex() + 1;
         return YearMonth.of(year, month);
     }
 
-    private void generarReporte() {
+    private void generateReport() {
         currentReport = null;
         try {
             YearMonth period = selectedPeriod();
@@ -160,8 +160,8 @@ public class PanelReportes extends JPanel {
         }
     }
 
-    private void exportar(boolean asCsv) {
-        generarReporte();
+    private void exportReport(boolean asCsv) {
+        generateReport();
         if (currentReport == null) return;
         try {
             String safeName = currentReport.title.replaceAll("[^A-Za-z0-9_-]", "_");

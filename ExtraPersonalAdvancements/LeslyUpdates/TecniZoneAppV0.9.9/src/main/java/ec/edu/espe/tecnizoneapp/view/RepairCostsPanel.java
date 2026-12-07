@@ -21,7 +21,7 @@ import org.bson.Document;
  *
  * @author CodeX3Team, @ESPE
  */
-public class PanelCostosReparacion extends JPanel {
+public class RepairCostsPanel extends JPanel {
 
     private final Color COLOR_PRIMARIO = new Color(27, 54, 93);
     private final Color COLOR_SECUNDARIO = new Color(74, 141, 183);
@@ -67,7 +67,7 @@ public class PanelCostosReparacion extends JPanel {
 
     private final JTable tabla = new JTable(model);
 
-    public PanelCostosReparacion() {
+    public RepairCostsPanel() {
         initComponents();
     }
 

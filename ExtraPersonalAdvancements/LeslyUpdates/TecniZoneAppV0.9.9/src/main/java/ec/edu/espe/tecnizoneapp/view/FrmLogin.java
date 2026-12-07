@@ -97,7 +97,7 @@ public class FrmLogin extends JFrame {
         gbc.insets = new Insets(4, 8, 2, 8);
         formPanel.add(crearEnlace("Olvidaste tu contrasena? Recuperar acceso",
                 () -> {
-                    new FrmRecuperarCuenta().setVisible(true);
+                    new AccountRecoveryFrame().setVisible(true);
                     this.dispose();
                 }), gbc);
 

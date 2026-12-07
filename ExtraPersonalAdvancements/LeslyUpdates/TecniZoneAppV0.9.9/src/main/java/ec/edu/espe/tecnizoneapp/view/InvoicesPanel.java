@@ -26,7 +26,7 @@ import javax.swing.table.DefaultTableModel;
  * @author Lesly Muzo, CodeX3Team, @ESPE
  */
 
-public class PanelFacturas extends JPanel {
+public class InvoicesPanel extends JPanel {
 
     private final Color COLOR_PRIMARIO = new Color(27, 54, 93);
     private final Color COLOR_SECUNDARIO = new Color(74, 141, 183);
@@ -77,7 +77,7 @@ public class PanelFacturas extends JPanel {
 
     private final JTable tabla = new JTable(model);
 
-    public PanelFacturas() {
+    public InvoicesPanel() {
 
         initComponents();
 
