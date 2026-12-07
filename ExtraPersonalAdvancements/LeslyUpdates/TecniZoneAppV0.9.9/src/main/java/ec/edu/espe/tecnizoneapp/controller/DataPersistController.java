@@ -363,8 +363,8 @@ public class DataPersistController {
     }
 
     /**
-     * Actualiza tipo, marca y falla de un equipo existente.
-     * El numero de serie y el modelo no se modifican.
+     * Updates type, brand, model and reported faults.
+     * The serial number is not modified.
      *
      * @return false si el equipo no existe
      */
@@ -372,6 +372,7 @@ public class DataPersistController {
             String serialNumber,
             String deviceType,
             String brand,
+            String model,
             String reportedFaults) {
 
         boolean updated = getCollection("equipments").updateOne(
@@ -379,6 +380,7 @@ public class DataPersistController {
                 combine(
                         set("deviceType", deviceType),
                         set("brand", brand),
+                        set("model", model),
                         set("reportedFaults", reportedFaults)
                 )
         ).getMatchedCount() > 0;

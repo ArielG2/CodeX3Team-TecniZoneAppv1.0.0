@@ -400,6 +400,7 @@ public class FrmMenu extends JFrame {
         JTextField txtSerie = new JTextField();
         JTextField txtTipo = new JTextField();
         JTextField txtMarca = new JTextField();
+        JTextField txtModel = new JTextField();
         JTextField txtFalla = new JTextField();
 
         int row = 0;
@@ -427,6 +428,8 @@ public class FrmMenu extends JFrame {
 
         agregarCampo(
                 fieldsPanel, gbc, "Marca", txtMarca, row++);
+
+        agregarCampo(fieldsPanel, gbc, "Modelo", txtModel, row++);
 
         agregarCampo(
                 fieldsPanel, gbc, "Falla reportada", txtFalla, row++);
@@ -544,6 +547,8 @@ public class FrmMenu extends JFrame {
             txtMarca.setText(
                     equipo != null ? equipo.getBrand() : "");
 
+            txtModel.setText(equipo != null ? equipo.getModel() : "");
+
             txtFalla.setText(
                     equipo != null && equipo.getReportedFaults() != null
                             ? equipo.getReportedFaults() : "");
@@ -562,6 +567,7 @@ public class FrmMenu extends JFrame {
             txtSerie.setText("");
             txtTipo.setText("");
             txtMarca.setText("");
+            txtModel.setText("");
             txtFalla.setText("");
 
             txtIdCliente.requestFocus();
@@ -590,12 +596,13 @@ public class FrmMenu extends JFrame {
             String serie = txtSerie.getText().trim();
             String tipo = txtTipo.getText().trim();
             String marca = txtMarca.getText().trim();
+            String model = txtModel.getText().trim();
             String falla = txtFalla.getText().trim();
 
             if (id.isEmpty() || nombre.isEmpty()
                     || telefono.isEmpty() || serie.isEmpty()
                     || tipo.isEmpty() || marca.isEmpty()
-                    || falla.isEmpty()) {
+                    || model.isEmpty() || falla.isEmpty()) {
 
                 JOptionPane.showMessageDialog(this,
                         "Todos los campos del cliente y del equipo son obligatorios.",
@@ -642,7 +649,7 @@ public class FrmMenu extends JFrame {
                         serie,
                         tipo,
                         marca,
-                        "N/A",
+                        model,
                         falla,
                         client
                 );
@@ -723,6 +730,7 @@ public class FrmMenu extends JFrame {
             String serie = txtSerie.getText().trim();
             String tipo = txtTipo.getText().trim();
             String marca = txtMarca.getText().trim();
+            String model = txtModel.getText().trim();
             String falla = txtFalla.getText().trim();
 
             if (id.isEmpty() || nombre.isEmpty() || telefono.isEmpty()) {
@@ -737,14 +745,14 @@ public class FrmMenu extends JFrame {
             }
 
             boolean hayEquipo = !(serie.isEmpty() && tipo.isEmpty()
-                    && marca.isEmpty() && falla.isEmpty());
+                    && marca.isEmpty() && model.isEmpty() && falla.isEmpty());
 
             if (hayEquipo && (serie.isEmpty() || tipo.isEmpty()
-                    || marca.isEmpty() || falla.isEmpty())) {
+                    || marca.isEmpty() || model.isEmpty() || falla.isEmpty())) {
 
                 JOptionPane.showMessageDialog(this,
                         "Para actualizar el equipo complete serie, tipo,\n"
-                        + "marca y falla reportada.",
+                        + "marca, modelo y falla reportada.",
                         "Validacion requerida",
                         JOptionPane.WARNING_MESSAGE);
 
@@ -807,7 +815,7 @@ public class FrmMenu extends JFrame {
                 if (hayEquipo) {
 
                     persistController.updateEquipment(
-                            serie, tipo, marca, falla);
+                            serie, tipo, marca, model, falla);
                 }
 
                 cargarClientesYEquipos(tableModel);

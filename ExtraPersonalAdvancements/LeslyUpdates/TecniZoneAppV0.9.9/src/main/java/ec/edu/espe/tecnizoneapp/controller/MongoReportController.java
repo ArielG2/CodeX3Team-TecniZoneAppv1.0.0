@@ -5,6 +5,9 @@ import ec.edu.espe.tecnizoneapp.utils.MongoDBConnection;
 import java.text.SimpleDateFormat;
 
 import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Sorts;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.bson.Document;
 
@@ -291,6 +294,14 @@ public class MongoReportController {
                         new String[]{"ID Cliente", "Nombre Completo", "Telefono", "Correo", "Direccion"}, rows);
             }
             case "EQUIPMENTS" -> {
+                Map<String, String> latestStatusBySerial = new HashMap<>();
+                for (Document order : collection(AppConstants.COL_REPAIR_ORDERS).find()
+                        .sort(Sorts.descending("createdAt", "_id"))) {
+                    String serial = order.getString("serialNumber");
+                    if (serial == null || serial.isBlank()) continue;
+                    String status = AppConstants.toOrderStatusLabel(order.getString("currentStatus"));
+                    latestStatusBySerial.putIfAbsent(serial, status.isBlank() ? "Estado no registrado" : status);
+                }
                 for (Document d : collection(AppConstants.COL_EQUIPMENTS).find()) {
                     rows.add(new String[]{
                         safe(d.getString("serialNumber")),
@@ -298,7 +309,7 @@ public class MongoReportController {
                         safe(d.getString("deviceType")),
                         safe(d.getString("brand")),
                         safe(d.getString("model")),
-                        AppConstants.toOrderStatusLabel(safe(d.getString("status")))
+                        latestStatusBySerial.getOrDefault(d.getString("serialNumber"), "Sin orden")
                     });
                 }
                 return new ReportTable("Equipos por Marca y Estado",
