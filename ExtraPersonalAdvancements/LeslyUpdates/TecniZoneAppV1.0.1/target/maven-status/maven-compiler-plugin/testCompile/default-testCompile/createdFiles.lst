@@ -1,0 +1,6 @@
+ec\edu\espe\tecnizoneapp\InvoicePdfExporterTest.class
+ec\edu\espe\tecnizoneapp\IntakeChecklistTest.class
+ec\edu\espe\tecnizoneapp\LowStockRuleTest.class
+ec\edu\espe\tecnizoneapp\TextReportExportTest.class
+ec\edu\espe\tecnizoneapp\RepairOrderCostTest.class
+ec\edu\espe\tecnizoneapp\CostCalculatorTest.class
